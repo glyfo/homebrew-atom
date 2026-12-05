@@ -11,7 +11,23 @@ class Atom < Formula
                        media_tts.py media_quality.py media_hyperframes.py media_review.py
                        media_package.py voice_runtime.py]
     libexec.install %w[artifacts factory_bindings factory_runtime factories hyperframes schemas skills style_profiles voice]
+    # Homebrew sanitizes PATH while building formulas. Reuse an existing fnm
+    # installation when Node is available in the user's shell but hidden from
+    # Homebrew's build environment.
     node = which("node")
+    unless node
+      fnm_root = Pathname.new(Dir.home)/".local/share/fnm/node-versions"
+      node_candidates = Dir["#{fnm_root}/v22.*/installation/bin/node"]
+      compatible_nodes = node_candidates.select do |candidate|
+        version = Utils.safe_popen_read(candidate, "--version").delete_prefix("v").strip
+        Gem::Version.new(version) >= Gem::Version.new("22.19.0")
+      rescue ArgumentError
+        false
+      end
+      node = compatible_nodes.max_by do |candidate|
+        Gem::Version.new(Utils.safe_popen_read(candidate, "--version").delete_prefix("v").strip)
+      end
+    end
     raise "Atom CLI requires Node.js 22.19 or later in PATH for HyperFrames." unless node
     node_version = Utils.safe_popen_read(node, "--version").delete_prefix("v").split(".").map(&:to_i)
     raise "Atom CLI requires Node.js 22.19 or later for HyperFrames; found #{node_version.join('.')}" unless node_version[0] == 22 && node_version[1] && node_version[1] >= 19
