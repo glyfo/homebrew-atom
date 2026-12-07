@@ -1,8 +1,8 @@
 class Atom < Formula
   desc "Mac client for a remote Atom inference node"
   homepage "https://github.com/glyfo/atom"
-  url "https://github.com/glyfo/atom/archive/refs/tags/cli-v0.5.40.tar.gz"
-  sha256 "c0e5f4bfc496c9baabb165e0fa7473578781ab2190db2ea04b9388a222ef58c0"
+  url "https://github.com/glyfo/atom/archive/refs/tags/cli-v0.5.41.tar.gz"
+  sha256 "f29e8321ade138ad140ea4383863cde14f9b82c1d28130714121d5fedb055874"
   license all_of: ["Apache-2.0", "MIT"]
 
   resource "node" do
@@ -21,9 +21,10 @@ class Atom < Formula
                        media_profiles.py motion_image.py
                        newsletter_storyboard.py media_motion.py media_scene.py media_render.py media_effects.py
                        media_style.py media_style_preview.py scene_assets.py media_audio.py
-                       media_tts.py media_quality.py media_hyperframes.py media_review.py
+                       media_tts.py media_quality.py media_hyperframes.py media_blocks.py media_review.py
+                       newsletter_factory_stages.py newsletter_factory_reviews.py
                        media_package.py voice_runtime.py]
-    libexec.install %w[artifacts factory_bindings factory_runtime factories hyperframes schemas skills
+    libexec.install %w[artifacts factory_bindings factory_runtime factories hyperframes media-blocks schemas skills
                        style_profiles voice]
     resource("node").stage do
       node_dir = libexec/"node"
@@ -48,7 +49,7 @@ class Atom < Formula
 
   test do
     assert_match "connect", shell_output("#{bin}/atom --help")
-    assert_match "atom-cli 0.5.40", shell_output("#{bin}/atom --version")
+    assert_match "atom-cli 0.5.41", shell_output("#{bin}/atom --version")
     assert_match "tts:", shell_output("#{bin}/atom voice status")
   end
 end
