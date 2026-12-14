@@ -1,8 +1,8 @@
 class Atom < Formula
   desc "Mac client for a remote Atom inference node"
   homepage "https://github.com/glyfo/atom"
-  url "https://github.com/glyfo/atom/archive/refs/tags/cli-v0.5.43.tar.gz"
-  sha256 "ab63e2be4d041a446ab5ca0772605a1110ec169198e76c6a08e5d8dffd35a6c5"
+  url "https://github.com/glyfo/atom/archive/refs/tags/cli-v0.5.44.tar.gz"
+  sha256 "a93ce2ef83dbf14b700b3fb9e0946c65e55f096570979f70e11e2e938c26a373"
   license all_of: ["Apache-2.0", "MIT"]
 
   resource "node" do
@@ -17,14 +17,8 @@ class Atom < Formula
   end
 
   def install
-    libexec.install %w[atom_client.py atom_skill_registry.py brand_factory.py local_skills.py
-                       media_profiles.py motion_image.py
-                       newsletter_storyboard.py media_motion.py media_scene.py media_render.py media_effects.py
-                       media_style.py media_style_preview.py scene_assets.py media_audio.py
-                       media_tts.py media_quality.py media_hyperframes.py media_blocks.py media_review.py
-                       newsletter_factory_stages.py newsletter_factory_reviews.py
-                       media_package.py voice_runtime.py]
-    libexec.install %w[artifacts factory_bindings factory_runtime factories hyperframes media-blocks schemas skills
+    libexec.install %w[atom_client.py atom_skill_registry.py media_motion.py]
+    libexec.install %w[atom_capabilities atom_cli atom_media atom_skill definitions factory_adapters factory_core hyperframes media-blocks media_profiles schemas vendor
                        style_profiles voice]
     resource("node").stage do
       node_dir = libexec/"node"
@@ -49,7 +43,7 @@ class Atom < Formula
 
   test do
     assert_match "connect", shell_output("#{bin}/atom --help")
-    assert_match "atom-cli 0.5.43", shell_output("#{bin}/atom --version")
+    assert_match "atom-cli 0.5.44", shell_output("#{bin}/atom --version")
     assert_match "tts:", shell_output("#{bin}/atom voice status")
   end
 end
